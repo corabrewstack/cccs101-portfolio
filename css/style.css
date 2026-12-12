@@ -1,17 +1,17 @@
 /* 0. Design Tokens: name each color and size once, then reuse it with var() */
 :root {
-    --color-primary: #1e3a8a;
-    --color-primary-hover: #1e40af;
-    --color-dark: #0f172a;
-    --color-text: #1e293b;
-    --color-muted: #475569;
-    --color-subtle: #64748b;
-    --color-border: #e2e8f0;
+    --color-primary: #800020;
+    --color-primary-hover: #5c0017;
+    --color-dark: #2a0f18;
+    --color-text: #2b1d21;
+    --color-muted: #5b4b50;
+    --color-subtle: #7a666c;
+    --color-border: #eadde0;
     --color-surface: #ffffff;
-    --color-page: #f8fafc;
-    --color-tint: #eff6ff;
-    --color-focus: #93c5fd;
-    --color-footer-text: #cbd5e1;
+    --color-page: #fcf8f9;
+    --color-tint: #fdf2f4;
+    --color-focus: #d6456b;
+    --color-footer-text: #e5d3d8;
     --radius: 8px;
 }
 
@@ -279,6 +279,7 @@ dd {
 }
 
 .project-group ul,
+.project-group ol,
 .quick-facts ul,
 .source-list {
     padding-left: 1.5rem;
@@ -380,6 +381,14 @@ thead th {
 .quick-facts h2 {
     color: var(--color-primary);
     margin-bottom: 0.75rem;
+}
+
+.card h4,
+.reflection h4 {
+    font-size: 1rem;
+    color: var(--color-dark);
+    margin-top: 1rem;
+    margin-bottom: 0.4rem;
 }
 
 .reflection p + p {
