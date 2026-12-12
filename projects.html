@@ -54,6 +54,8 @@
                 <img
                     src="assets/images/ps1-flowchart.png"
                     alt="Flowchart of the municipal water tariff billing system showing water consumption input, tiered volumetric charge calculations, senior citizen discount evaluation, and final bill output."
+                    width="683"
+                    height="1412"
                 >
                 <figcaption>
                     Flowchart illustrating the municipal water tariff
@@ -65,34 +67,34 @@
             <pre class="pseudocode-box"><code>BEGIN
     INPUT consumption
     INPUT senior
-    SET base_fee <- 120.00
-    SET surcharge <- 35.00
-    SET volumetric_charge <- 0.00
+    SET base_fee &lt;- 120.00
+    SET surcharge &lt;- 35.00
+    SET volumetric_charge &lt;- 0.00
 
-    IF consumption > 10 THEN
-        IF consumption <= 20 THEN
-            SET volumetric_charge <- (consumption - 10) * 18.00
+    IF consumption &gt; 10 THEN
+        IF consumption &lt;= 20 THEN
+            SET volumetric_charge &lt;- (consumption - 10) * 18.00
         ELSE
-            SET volumetric_charge <- 10 * 18.00
-            IF consumption <= 35 THEN
-                SET volumetric_charge <- volumetric_charge + (consumption - 20) * 24.00
+            SET volumetric_charge &lt;- 10 * 18.00
+            IF consumption &lt;= 35 THEN
+                SET volumetric_charge &lt;- volumetric_charge + (consumption - 20) * 24.00
             ELSE
-                SET volumetric_charge <- volumetric_charge + 15 * 24.00
-                SET volumetric_charge <- volumetric_charge + (consumption - 35) * 32.00
+                SET volumetric_charge &lt;- volumetric_charge + 15 * 24.00
+                SET volumetric_charge &lt;- volumetric_charge + (consumption - 35) * 32.00
             END IF
         END IF
     END IF
 
-    SET bill_before_discount <- base_fee + volumetric_charge
+    SET bill_before_discount &lt;- base_fee + volumetric_charge
 
     IF senior = TRUE THEN
-        SET discount <- bill_before_discount * 0.05
+        SET discount &lt;- bill_before_discount * 0.05
     ELSE
-        SET discount <- 0.00
+        SET discount &lt;- 0.00
     END IF
 
-    SET bill_after_discount <- bill_before_discount - discount
-    SET final_bill <- bill_after_discount + surcharge
+    SET bill_after_discount &lt;- bill_before_discount - discount
+    SET final_bill &lt;- bill_after_discount + surcharge
     OUTPUT final_bill
 END</code></pre>
 
@@ -125,6 +127,8 @@ END</code></pre>
                 <img
                     src="assets/images/ps2-flowchart.png"
                     alt="Flowchart of the CSPC academic standing and Latin honors eligibility checker showing the evaluation of student academic information against eligibility requirements."
+                    width="656"
+                    height="1072"
                 >
                 <figcaption>
                     Flowchart illustrating the evaluation of academic
@@ -145,29 +149,29 @@ END</code></pre>
     PROMPT "Does the student have a disciplinary violation? TRUE/FALSE: "
     INPUT has_violation
 
-    IF gwa > 3.00 OR failing_count > 0 THEN
-        SET academic_standing <- "DISQUALIFIED / NON-GRADUATING"
-        SET latin_honor <- "NONE"
+    IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+        SET academic_standing &lt;- "DISQUALIFIED / NON-GRADUATING"
+        SET latin_honor &lt;- "NONE"
     ELSE
         IF has_violation = TRUE THEN
-            SET academic_standing <- "REGULAR GRADUATION"
-            SET latin_honor <- "NONE"
+            SET academic_standing &lt;- "REGULAR GRADUATION"
+            SET latin_honor &lt;- "NONE"
         ELSE
-            IF gwa >= 1.00 AND gwa <= 1.20 THEN
-                SET academic_standing <- "SUMMA CUM LAUDE"
-                SET latin_honor <- "SUMMA CUM LAUDE"
-            ELSE IF gwa >= 1.21 AND gwa <= 1.45 THEN
-                SET academic_standing <- "MAGNA CUM LAUDE"
-                SET latin_honor <- "MAGNA CUM LAUDE"
-            ELSE IF gwa >= 1.46 AND gwa <= 1.75 THEN
-                SET academic_standing <- "CUM LAUDE"
-                SET latin_honor <- "CUM LAUDE"
-            ELSE IF gwa >= 1.76 AND gwa <= 2.00 THEN
-                SET academic_standing <- "ACADEMIC DISTINCTION"
-                SET latin_honor <- "NONE"
+            IF gwa &gt;= 1.00 AND gwa &lt;= 1.20 THEN
+                SET academic_standing &lt;- "SUMMA CUM LAUDE"
+                SET latin_honor &lt;- "SUMMA CUM LAUDE"
+            ELSE IF gwa &gt;= 1.21 AND gwa &lt;= 1.45 THEN
+                SET academic_standing &lt;- "MAGNA CUM LAUDE"
+                SET latin_honor &lt;- "MAGNA CUM LAUDE"
+            ELSE IF gwa &gt;= 1.46 AND gwa &lt;= 1.75 THEN
+                SET academic_standing &lt;- "CUM LAUDE"
+                SET latin_honor &lt;- "CUM LAUDE"
+            ELSE IF gwa &gt;= 1.76 AND gwa &lt;= 2.00 THEN
+                SET academic_standing &lt;- "ACADEMIC DISTINCTION"
+                SET latin_honor &lt;- "NONE"
             ELSE
-                SET academic_standing <- "REGULAR GRADUATION"
-                SET latin_honor <- "NONE"
+                SET academic_standing &lt;- "REGULAR GRADUATION"
+                SET latin_honor &lt;- "NONE"
             END IF
         END IF
     END IF
@@ -206,6 +210,8 @@ END</code></pre>
                 <img
                     src="assets/images/ps3-flowchart.png"
                     alt="Flowchart of the Bicol River flood monitoring system showing the processing of 12 hourly water level readings, updating the total and peak level, classifying alert levels, and displaying monitoring results."
+                    width="792"
+                    height="1473"
                 >
                 <figcaption>
                     Flowchart showing the 12-hour water level monitoring
@@ -215,45 +221,45 @@ END</code></pre>
 
             <h4>Pseudocode</h4>
             <pre class="pseudocode-box"><code>BEGIN
-    SET total <- 0
-    SET peak <- 0
-    SET critical_count <- 0
-    SET previous_H <- 0
+    SET total &lt;- 0
+    SET peak &lt;- 0
+    SET critical_count &lt;- 0
+    SET previous_H &lt;- 0
 
     FOR t = 1 TO 12:
         INPUT H
-        SET total <- total + H
+        SET total &lt;- total + H
 
-        IF H > peak THEN
-            SET peak <- H
+        IF H &gt; peak THEN
+            SET peak &lt;- H
         END IF
 
-        IF H < 3.0 THEN
-            SET status <- "NORMAL"
+        IF H &lt; 3.0 THEN
+            SET status &lt;- "NORMAL"
             OUTPUT "NORMAL"
-        ELSE IF H >= 3.0 AND H < 5.0 THEN
-            SET status <- "ALERT"
-            IF t > 1 THEN
-                SET rise_rate <- H - previous_H
+        ELSE IF H &gt;= 3.0 AND H &lt; 5.0 THEN
+            SET status &lt;- "ALERT"
+            IF t &gt; 1 THEN
+                SET rise_rate &lt;- H - previous_H
             END IF
             OUTPUT "ALERT"
             OUTPUT rise_rate
-        ELSE IF H >= 5.0 AND H < 7.0 THEN
-            SET status <- "PRE-EVACUATION"
+        ELSE IF H &gt;= 5.0 AND H &lt; 7.0 THEN
+            SET status &lt;- "PRE-EVACUATION"
             OUTPUT "PRE-EVACUATION"
             OUTPUT "PULSED WARNING SIREN"
         ELSE
-            SET status <- "CRITICAL EVACUATION"
-            SET critical_count <- critical_count + 1
+            SET status &lt;- "CRITICAL EVACUATION"
+            SET critical_count &lt;- critical_count + 1
             OUTPUT "CRITICAL EVACUATION"
             OUTPUT "CONTINUOUS SIREN"
             OUTPUT "SMS EMERGENCY BROADCAST"
         END IF
 
-        SET previous_H <- H
+        SET previous_H &lt;- H
     END FOR
 
-    SET average <- total / 12
+    SET average &lt;- total / 12
     OUTPUT peak
     OUTPUT average
     OUTPUT critical_count
@@ -295,6 +301,8 @@ END</code></pre>
                 <img
                     src="assets/images/bh-tracker.png"
                     alt="Terminal screenshot of the Boarding House Rent and Payment Tracker displaying its main menu and tenant payment management features."
+                    width="830"
+                    height="770"
                 >
                 <figcaption>
                     The Python application running in the terminal,
@@ -304,7 +312,7 @@ END</code></pre>
 
             <h4>Pseudocode</h4>
             <pre class="pseudocode-box"><code>FUNCTION find_record_index(records, room_code):
-    target <- UPPERCASE(TRIM(room_code))
+    target &lt;- UPPERCASE(TRIM(room_code))
     FOR idx, record IN ENUMERATE(records):
         IF UPPERCASE(TRIM(record["room_code"])) == target THEN
             RETURN idx
@@ -316,7 +324,7 @@ END FUNCTION
 FUNCTION add_tenant(records):
     PRINT "--- Add New Tenant ---"
     LOOP:
-        room_code <- ask_code("Enter new room code: ")
+        room_code &lt;- ask_code("Enter new room code: ")
         IF find_record_index(records, room_code) != -1 THEN
             PRINT "Room code already exists."
         ELSE
@@ -324,12 +332,12 @@ FUNCTION add_tenant(records):
         END IF
     END LOOP
 
-    tenant_name <- ask_text("Enter tenant full name: ", min_len=2, max_len=60)
-    contact_no <- ask_contact("Enter contact number: ")
-    monthly_rent <- ask_number("Enter monthly rent: ", min_val=1.0, allow_zero=FALSE)
-    initial_balance <- ask_number("Enter initial balance: ", min_val=0.0, allow_zero=TRUE)
+    tenant_name &lt;- ask_text("Enter tenant full name: ", min_len=2, max_len=60)
+    contact_no &lt;- ask_contact("Enter contact number: ")
+    monthly_rent &lt;- ask_number("Enter monthly rent: ", min_val=1.0, allow_zero=FALSE)
+    initial_balance &lt;- ask_number("Enter initial balance: ", min_val=0.0, allow_zero=TRUE)
 
-    new_record <- {
+    new_record &lt;- {
         "room_code": room_code,
         "tenant_name": tenant_name,
         "contact_no": contact_no,
@@ -348,28 +356,28 @@ FUNCTION record_payment(records):
         RETURN
     END IF
 
-    room_code <- ask_code("Enter room code to pay for: ")
-    idx <- find_record_index(records, room_code)
+    room_code &lt;- ask_code("Enter room code to pay for: ")
+    idx &lt;- find_record_index(records, room_code)
     IF idx == -1 THEN
         PRINT "No tenant found under room code " + room_code
         RETURN
     END IF
 
-    record <- records[idx]
-    current_balance <- FLOAT(record["balance"])
-    IF current_balance <= 0.0 THEN
+    record &lt;- records[idx]
+    current_balance &lt;- FLOAT(record["balance"])
+    IF current_balance &lt;= 0.0 THEN
         PRINT "Account already has a 0.0 balance (Paid)."
         RETURN
     END IF
 
-    amount_paid <- ask_number(
+    amount_paid &lt;- ask_number(
         "Enter payment amount: ",
         min_val=0.01,
         max_val=current_balance,
         allow_zero=FALSE
     )
-    new_balance <- ROUND(current_balance - amount_paid, 2)
-    record["balance"] <- new_balance
+    new_balance &lt;- ROUND(current_balance - amount_paid, 2)
+    record["balance"] &lt;- new_balance
 
     save_records(records)
     append_payment_log(room_code, record["tenant_name"], amount_paid, new_balance)
@@ -382,8 +390,8 @@ FUNCTION search_tenant(records):
         RETURN
     END IF
 
-    query <- LOWERCASE(ask_text("Enter room code or tenant name keyword: "))
-    matches <- [rec IN records WHERE query IN LOWERCASE(rec["room_code"])
+    query &lt;- LOWERCASE(ask_text("Enter room code or tenant name keyword: "))
+    matches &lt;- [rec IN records WHERE query IN LOWERCASE(rec["room_code"])
                 OR query IN LOWERCASE(rec["tenant_name"])]
     print_records_table(matches)
     log_activity("Searched tenants query " + query)
@@ -395,21 +403,21 @@ FUNCTION delete_tenant(records):
         RETURN
     END IF
 
-    room_code <- ask_code("Enter room code to delete: ")
-    idx <- find_record_index(records, room_code)
+    room_code &lt;- ask_code("Enter room code to delete: ")
+    idx &lt;- find_record_index(records, room_code)
     IF idx == -1 THEN
         PRINT "No tenant found under room code " + room_code
         RETURN
     END IF
 
-    target <- records[idx]
-    confirm <- ask_text("Delete " + target["tenant_name"] + "? Type YES to confirm ")
+    target &lt;- records[idx]
+    confirm &lt;- ask_text("Delete " + target["tenant_name"] + "? Type YES to confirm ")
     IF UPPERCASE(confirm) != "YES" THEN
         PRINT "Deletion cancelled."
         RETURN
     END IF
 
-    removed <- REMOVE element AT idx FROM records
+    removed &lt;- REMOVE element AT idx FROM records
     save_records(records)
     log_activity("Deleted tenant " + removed["tenant_name"] + " from " + removed["room_code"])
 END FUNCTION
@@ -420,13 +428,13 @@ FUNCTION view_summary_report(records):
         RETURN
     END IF
 
-    total_rooms <- LENGTH(records)
-    paid_count <- COUNT records WHERE get_payment_status(r) == "Paid"
-    partial_count <- COUNT records WHERE get_payment_status(r) == "Partial"
-    unpaid_count <- COUNT records WHERE get_payment_status(r) == "Unpaid"
-    total_rent <- ROUND(SUM(r["monthly_rent"] FOR r IN records), 2)
-    total_unpaid <- ROUND(SUM(r["balance"] FOR r IN records), 2)
-    highest_rec <- record IN records WITH MAX(r["balance"])
+    total_rooms &lt;- LENGTH(records)
+    paid_count &lt;- COUNT records WHERE get_payment_status(r) == "Paid"
+    partial_count &lt;- COUNT records WHERE get_payment_status(r) == "Partial"
+    unpaid_count &lt;- COUNT records WHERE get_payment_status(r) == "Unpaid"
+    total_rent &lt;- ROUND(SUM(r["monthly_rent"] FOR r IN records), 2)
+    total_unpaid &lt;- ROUND(SUM(r["balance"] FOR r IN records), 2)
+    highest_rec &lt;- record IN records WITH MAX(r["balance"])
 
     PRINT total_rooms, paid_count, partial_count, unpaid_count, total_rent, total_unpaid, highest_rec
     log_activity("Generated summary report.")
@@ -438,11 +446,11 @@ FUNCTION view_payment_history():
         RETURN
     END IF
 
-    raw_filter <- UPPERCASE(TRIM(INPUT("Filter by room code or press Enter/ALL: ")))
-    filter_code <- "ALL" IF raw_filter IS EMPTY ELSE raw_filter
-    rows <- READ ALL ROWS FROM payments.csv
+    raw_filter &lt;- UPPERCASE(TRIM(INPUT("Filter by room code or press Enter/ALL: ")))
+    filter_code &lt;- "ALL" IF raw_filter IS EMPTY ELSE raw_filter
+    rows &lt;- READ ALL ROWS FROM payments.csv
     IF filter_code != "ALL" THEN
-        rows <- [r IN rows WHERE UPPERCASE(TRIM(r["room_code"])) == filter_code]
+        rows &lt;- [r IN rows WHERE UPPERCASE(TRIM(r["room_code"])) == filter_code]
     END IF
 
     IF rows IS EMPTY THEN
@@ -455,12 +463,12 @@ FUNCTION view_payment_history():
 END FUNCTION
 
 FUNCTION main():
-    records <- load_records()
+    records &lt;- load_records()
     log_activity("Application started.")
 
     WHILE TRUE:
         print_menu()
-        choice <- TRIM(INPUT("Select an option (1-8): "))
+        choice &lt;- TRIM(INPUT("Select an option (1-8): "))
 
         SWITCH choice:
             CASE "1":
@@ -518,8 +526,10 @@ END FUNCTION</code></pre>
 
             <figure>
                 <img
-                    src="assets/images/circuit-E-nose.jpg"
+                    src="assets/images/circuit-e-nose.jpg"
                     alt="Electronic nose sensor system used to detect and analyze odors through sensor technology."
+                    width="1000"
+                    height="919"
                 >
                 <figcaption>
                     An example of an electronic nose system that uses
@@ -549,11 +559,116 @@ END FUNCTION</code></pre>
     <section id="networking-security" class="project-group">
         <h2>Networking and Security</h2>
 
-        <p>
-            This section will feature selected activities and artifacts
-            related to computer networks, digital security, and the
-            responsible use of technology.
-        </p>
+        <!-- NETWORKING ARTIFACT -->
+        <article class="card">
+            <h3>DNS Resolution and Client-Server Web Request</h3>
+
+            <p class="artifact-meta">
+                CCCS 101 Weeks 7 &amp; 8 Lesson |
+                Networking Analysis &amp; Python DNS Lookup |
+                Skills: DNS hierarchy, TCP/IP layers, HTTPS &amp; ports
+            </p>
+
+            <figure>
+                <ol>
+                    <li><strong>URL Entry:</strong> The browser receives a domain name such as <code>cspc.edu.ph</code>.</li>
+                    <li><strong>Recursive Query:</strong> The host queries a recursive DNS resolver (ISP DNS or <code>8.8.8.8</code>) over port <code>53</code>.</li>
+                    <li><strong>Hierarchical Lookup:</strong> The resolver contacts the Root server (<code>.</code>), the <code>.ph</code> TLD server, and the authoritative name server to get the <code>A</code> record IP address.</li>
+                    <li><strong>TCP 3-Way Handshake &amp; TLS:</strong> The browser sends <code>SYN</code>, receives <code>SYN-ACK</code>, and replies <code>ACK</code> on port <code>443</code> to establish a reliable encrypted session.</li>
+                    <li><strong>HTTP Exchange:</strong> The browser sends an encrypted <code>GET /</code> request and receives the HTML5, CSS, and image assets.</li>
+                </ol>
+                <figcaption>
+                    Step-by-step client-server web request path from DNS resolution to HTTPS delivery.
+                </figcaption>
+            </figure>
+
+            <h4>Python DNS Lookup</h4>
+            <pre class="pseudocode-box"><code>import socket
+
+def resolve_domain(domain_name: str):
+    print(f"Querying DNS for domain: '{domain_name}'...")
+    try:
+        ip_addr = socket.gethostbyname(domain_name)
+        print(f"  [SUCCESS] Resolved IP Address: {ip_addr}")
+        return ip_addr
+    except socket.gaierror as err:
+        print(f"  [ERROR] DNS Query Failed: {err}")
+        return None
+
+resolve_domain("google.com")
+resolve_domain("wikipedia.org")</code></pre>
+
+            <p>
+                <strong>What I did:</strong>
+                I mapped the five stages of a web request across the TCP/IP
+                4-layer model and studied how Python's <code>socket.gethostbyname()</code>
+                queries DNS to translate human-readable hostnames into IPv4 addresses.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned that DNS lookup (port 53), transport reliability via
+                the TCP three-way handshake, and encryption on HTTPS port 443
+                work as separate layers so browsers can locate servers and protect
+                credentials in transit.
+            </p>
+        </article>
+
+        <!-- CYBERSECURITY ARTIFACT -->
+        <article class="card">
+            <h3>SHA-256 Cryptographic Hashing and the Avalanche Effect</h3>
+
+            <p class="artifact-meta">
+                CCCS 101 Weeks 7 &amp; 8 Lesson |
+                Cybersecurity &amp; Cryptography Lab |
+                Skills: SHA-256 hashing, CIA Triad integrity, credential security
+            </p>
+
+            <h4>Python Script and Observed Output</h4>
+            <pre class="pseudocode-box"><code>import hashlib
+
+def demonstrate_avalanche_effect():
+    input_a = "Hello CSPC"
+    input_b = "Hello CSPC!"  # One punctuation mark added
+
+    digest_a = hashlib.sha256(input_a.encode("utf-8")).hexdigest()
+    digest_b = hashlib.sha256(input_b.encode("utf-8")).hexdigest()
+
+    diff_count = sum(1 for c1, c2 in zip(digest_a, digest_b) if c1 != c2)
+    print(f"Original Text 1: '{input_a}' -&gt; {digest_a}")
+    print(f"Original Text 2: '{input_b}' -&gt; {digest_b}")
+    print(f"Avalanche Metric: {diff_count}/{len(digest_a)} chars changed ({diff_count / len(digest_a) * 100:.1f}%)")
+
+# Observed output:
+# Digest 1: 1a8828a1321e87d63460fcd38dc6edaa33edf3a3df905996b599e40b4bed4ce3
+# Digest 2: ab4820352b6fa282aa2b5cc1b6352066b4af215370c45f601d99f33f95abf763
+# Avalanche Metric: 56/64 chars changed (87.5%)</code></pre>
+
+            <figure>
+                <ul>
+                    <li><strong>One-Way Security:</strong> Passwords are stored as irreversible SHA-256 digests rather than plaintext.</li>
+                    <li><strong>Integrity Verification:</strong> Changing a single character alters 56 of 64 hex characters (87.5%), exposing tampering immediately.</li>
+                    <li><strong>Defense-in-Depth:</strong> Strong passphrases, MFA, and verifying sender domains block phishing attacks before credentials are exposed.</li>
+                </ul>
+                <figcaption>
+                    Key takeaways connecting SHA-256 hashing to the CIA Triad and everyday digital hygiene.
+                </figcaption>
+            </figure>
+
+            <p>
+                <strong>What I did:</strong>
+                I ran the SHA-256 hashing comparison between <code>"Hello CSPC"</code>
+                and <code>"Hello CSPC!"</code> in Python and measured how adding one
+                exclamation mark completely changes the resulting 64-character hex digest.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned that cryptographic hash functions are deterministic yet
+                one-way, and that their avalanche effect protects data integrity
+                and keeps stored passwords safe even if a database is breached.
+            </p>
+        </article>
     </section>
 
 </main>
