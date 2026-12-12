@@ -2,149 +2,570 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!--
-        CCCS 101: Introduction to Computing
-        Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-        Section     : 2. Information Architecture: Planning the Six-Page Site
-                      3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                      4. Writing Reflective Narratives
-                      5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                      7. Accessibility Audit: Testing Against WCAG 2.2
-        File        : components_demo.html
-        Description : One page that combines every HTML example from the e-portfolio
-                      lesson: skip link, six-link navigation, artifact cards with a
-                      figure and pseudocode, a reflection, a domain card, an
-                      accessible table, and a sources list.
-        Note        : Press Tab once after the page loads to see the skip link. The
-                      six navigation links point to the pages of your own
-                      e-portfolio, so they show Not Found here.
-        How to open : double-click the file, or right-click it in VS Code and
-                      choose Open with Live Server.
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Projects | Coralyn Seda | CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    <link <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
+
+    <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+            <li><a href="domains.html">Domains</a></li>
+            <li><a href="reflections.html">Reflections</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
 <main id="main-content" class="container">
-    <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
-    </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+    <h1>My Projects</h1>
+    <p>
+        Each project below showcases the activities I have completed,
+        the skills I have developed, and the lessons I have gained
+        throughout my learning journey in computing and technology.
+    </p>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+    <!-- COMPUTATIONAL THINKING -->
+    <section id="computational-thinking" class="project-group">
+        <h2>Computational Thinking</h2>
+
+        <!-- PROBLEM SET 1 -->
+        <article class="card">
+            <h3>Municipal Water Tariff Billing</h3>
+
+            <p class="artifact-meta">
+                CCCS 101 Learning Task 2, Problem Set 1 |
+                Flowchart and Pseudocode |
+                Skills: nested selection, tiered rates, calculations
+            </p>
+
+            <figure>
+                <img
+                    src="assets/images/ps1-flowchart.png"
+                    alt="Flowchart of the municipal water tariff billing system showing water consumption input, tiered volumetric charge calculations, senior citizen discount evaluation, and final bill output."
+                >
+                <figcaption>
+                    Flowchart illustrating the municipal water tariff
+                    billing process and calculation of the final bill.
+                </figcaption>
+            </figure>
+
+            <h4>Pseudocode</h4>
+            <pre class="pseudocode-box"><code>BEGIN
+    INPUT consumption
+    INPUT senior
+    SET base_fee <- 120.00
+    SET surcharge <- 35.00
+    SET volumetric_charge <- 0.00
+
+    IF consumption > 10 THEN
+        IF consumption <= 20 THEN
+            SET volumetric_charge <- (consumption - 10) * 18.00
+        ELSE
+            SET volumetric_charge <- 10 * 18.00
+            IF consumption <= 35 THEN
+                SET volumetric_charge <- volumetric_charge + (consumption - 20) * 24.00
+            ELSE
+                SET volumetric_charge <- volumetric_charge + 15 * 24.00
+                SET volumetric_charge <- volumetric_charge + (consumption - 35) * 32.00
+            END IF
+        END IF
+    END IF
+
+    SET bill_before_discount <- base_fee + volumetric_charge
+
+    IF senior = TRUE THEN
+        SET discount <- bill_before_discount * 0.05
+    ELSE
+        SET discount <- 0.00
+    END IF
+
+    SET bill_after_discount <- bill_before_discount - discount
+    SET final_bill <- bill_after_discount + surcharge
+    OUTPUT final_bill
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-        </div>
+
+            <p>
+                <strong>What I did:</strong>
+                I developed a billing process that calculates water charges
+                based on consumption levels. The process also checks whether
+                the customer qualifies for a senior citizen discount.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned how nested selection statements handle different
+                consumption ranges and how conditional logic can be used
+                to calculate accurate billing amounts.
+            </p>
+        </article>
+
+        <!-- PROBLEM SET 2 -->
+        <article class="card">
+            <h3>CSPC Academic Standing and Latin Honors Eligibility Checker</h3>
+
+            <p class="artifact-meta">
+                CCCS 101 Learning Task 2, Problem Set 2 |
+                Flowchart and Pseudocode |
+                Skills: conditional statements, logical operators, validation
+            </p>
+
+            <figure>
+                <img
+                    src="assets/images/ps2-flowchart.png"
+                    alt="Flowchart of the CSPC academic standing and Latin honors eligibility checker showing the evaluation of student academic information against eligibility requirements."
+                >
+                <figcaption>
+                    Flowchart illustrating the evaluation of academic
+                    standing and Latin honors eligibility.
+                </figcaption>
+            </figure>
+
+            <h4>Pseudocode</h4>
+            <pre class="pseudocode-box"><code>BEGIN
+    PROMPT "Enter student name: "
+    INPUT student_name
+    PROMPT "Enter GWA: "
+    INPUT gwa
+    PROMPT "Enter total credit units: "
+    INPUT total_units
+    PROMPT "Enter number of failing grades: "
+    INPUT failing_count
+    PROMPT "Does the student have a disciplinary violation? TRUE/FALSE: "
+    INPUT has_violation
+
+    IF gwa > 3.00 OR failing_count > 0 THEN
+        SET academic_standing <- "DISQUALIFIED / NON-GRADUATING"
+        SET latin_honor <- "NONE"
+    ELSE
+        IF has_violation = TRUE THEN
+            SET academic_standing <- "REGULAR GRADUATION"
+            SET latin_honor <- "NONE"
+        ELSE
+            IF gwa >= 1.00 AND gwa <= 1.20 THEN
+                SET academic_standing <- "SUMMA CUM LAUDE"
+                SET latin_honor <- "SUMMA CUM LAUDE"
+            ELSE IF gwa >= 1.21 AND gwa <= 1.45 THEN
+                SET academic_standing <- "MAGNA CUM LAUDE"
+                SET latin_honor <- "MAGNA CUM LAUDE"
+            ELSE IF gwa >= 1.46 AND gwa <= 1.75 THEN
+                SET academic_standing <- "CUM LAUDE"
+                SET latin_honor <- "CUM LAUDE"
+            ELSE IF gwa >= 1.76 AND gwa <= 2.00 THEN
+                SET academic_standing <- "ACADEMIC DISTINCTION"
+                SET latin_honor <- "NONE"
+            ELSE
+                SET academic_standing <- "REGULAR GRADUATION"
+                SET latin_honor <- "NONE"
+            END IF
+        END IF
+    END IF
+
+    DISPLAY "Student: ", student_name
+    DISPLAY "Academic Standing: ", academic_standing
+    DISPLAY "Latin Honor: ", latin_honor
+END</code></pre>
+
+            <p>
+                <strong>What I did:</strong>
+                I created a logical process for evaluating a student's
+                academic standing and checking eligibility for Latin honors
+                based on the specified academic requirements.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned how multiple conditions and logical operators
+                can be combined to evaluate information and determine
+                whether specific requirements are satisfied.
+            </p>
+        </article>
+
+        <!-- PROBLEM SET 3 -->
+        <article class="card">
+            <h3>Bicol River Flood Alert and Siren Escalation</h3>
+
+            <p class="artifact-meta">
+                CCCS 101 Learning Task 2, Problem Set 3 |
+                Flowchart and Pseudocode |
+                Skills: loops, accumulators, conditions
+            </p>
+
+            <figure>
+                <img
+                    src="assets/images/ps3-flowchart.png"
+                    alt="Flowchart of the Bicol River flood monitoring system showing the processing of 12 hourly water level readings, updating the total and peak level, classifying alert levels, and displaying monitoring results."
+                >
+                <figcaption>
+                    Flowchart showing the 12-hour water level monitoring
+                    process and flood alert classification.
+                </figcaption>
+            </figure>
+
+            <h4>Pseudocode</h4>
+            <pre class="pseudocode-box"><code>BEGIN
+    SET total <- 0
+    SET peak <- 0
+    SET critical_count <- 0
+    SET previous_H <- 0
+
+    FOR t = 1 TO 12:
+        INPUT H
+        SET total <- total + H
+
+        IF H > peak THEN
+            SET peak <- H
+        END IF
+
+        IF H < 3.0 THEN
+            SET status <- "NORMAL"
+            OUTPUT "NORMAL"
+        ELSE IF H >= 3.0 AND H < 5.0 THEN
+            SET status <- "ALERT"
+            IF t > 1 THEN
+                SET rise_rate <- H - previous_H
+            END IF
+            OUTPUT "ALERT"
+            OUTPUT rise_rate
+        ELSE IF H >= 5.0 AND H < 7.0 THEN
+            SET status <- "PRE-EVACUATION"
+            OUTPUT "PRE-EVACUATION"
+            OUTPUT "PULSED WARNING SIREN"
+        ELSE
+            SET status <- "CRITICAL EVACUATION"
+            SET critical_count <- critical_count + 1
+            OUTPUT "CRITICAL EVACUATION"
+            OUTPUT "CONTINUOUS SIREN"
+            OUTPUT "SMS EMERGENCY BROADCAST"
+        END IF
+
+        SET previous_H <- H
+    END FOR
+
+    SET average <- total / 12
+    OUTPUT peak
+    OUTPUT average
+    OUTPUT critical_count
+END</code></pre>
+
+            <p>
+                <strong>What I did:</strong>
+                I designed a monitoring process that accepts 12 hourly
+                water level readings, calculates the total and average,
+                identifies the peak level, and classifies the readings
+                according to the corresponding flood alert levels.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned how loops and accumulators process repeated
+                measurements and how conditional statements determine
+                the appropriate alert classification.
+            </p>
+        </article>
+
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
+    <!-- SYSTEMS AND COMMAND LINE -->
+    <section id="systems-cli" class="project-group">
+        <h2>Systems and Command Line</h2>
+
+        <!-- BOARDING HOUSE TRACKER -->
+        <article class="card">
+            <h3>Boarding House Rent and Payment Tracker</h3>
+
+            <p class="artifact-meta">
+                Fundamentals of Programming |
+                Python Console Application |
+                Skills: functions, CSV file storage, input validation, menus
+            </p>
+
+            <figure>
+                <img
+                    src="assets/images/bh-tracker.png"
+                    alt="Terminal screenshot of the Boarding House Rent and Payment Tracker displaying its main menu and tenant payment management features."
+                >
+                <figcaption>
+                    The Python application running in the terminal,
+                    demonstrating its menu-driven interface.
+                </figcaption>
+            </figure>
+
+            <h4>Pseudocode</h4>
+            <pre class="pseudocode-box"><code>FUNCTION find_record_index(records, room_code):
+    target <- UPPERCASE(TRIM(room_code))
+    FOR idx, record IN ENUMERATE(records):
+        IF UPPERCASE(TRIM(record["room_code"])) == target THEN
+            RETURN idx
+        END IF
+    END FOR
+    RETURN -1
+END FUNCTION
+
+FUNCTION add_tenant(records):
+    PRINT "--- Add New Tenant ---"
+    LOOP:
+        room_code <- ask_code("Enter new room code: ")
+        IF find_record_index(records, room_code) != -1 THEN
+            PRINT "Room code already exists."
+        ELSE
+            BREAK
+        END IF
+    END LOOP
+
+    tenant_name <- ask_text("Enter tenant full name: ", min_len=2, max_len=60)
+    contact_no <- ask_contact("Enter contact number: ")
+    monthly_rent <- ask_number("Enter monthly rent: ", min_val=1.0, allow_zero=FALSE)
+    initial_balance <- ask_number("Enter initial balance: ", min_val=0.0, allow_zero=TRUE)
+
+    new_record <- {
+        "room_code": room_code,
+        "tenant_name": tenant_name,
+        "contact_no": contact_no,
+        "monthly_rent": monthly_rent,
+        "balance": initial_balance
+    }
+    APPEND new_record TO records
+    save_records(records)
+    log_activity("Added tenant " + tenant_name + " in " + room_code)
+END FUNCTION
+
+FUNCTION record_payment(records):
+    PRINT "--- Record Rent Payment ---"
+    IF records IS EMPTY THEN
+        PRINT "No tenant records available."
+        RETURN
+    END IF
+
+    room_code <- ask_code("Enter room code to pay for: ")
+    idx <- find_record_index(records, room_code)
+    IF idx == -1 THEN
+        PRINT "No tenant found under room code " + room_code
+        RETURN
+    END IF
+
+    record <- records[idx]
+    current_balance <- FLOAT(record["balance"])
+    IF current_balance <= 0.0 THEN
+        PRINT "Account already has a 0.0 balance (Paid)."
+        RETURN
+    END IF
+
+    amount_paid <- ask_number(
+        "Enter payment amount: ",
+        min_val=0.01,
+        max_val=current_balance,
+        allow_zero=FALSE
+    )
+    new_balance <- ROUND(current_balance - amount_paid, 2)
+    record["balance"] <- new_balance
+
+    save_records(records)
+    append_payment_log(room_code, record["tenant_name"], amount_paid, new_balance)
+    log_activity("Recorded payment for " + room_code)
+END FUNCTION
+
+FUNCTION search_tenant(records):
+    IF records IS EMPTY THEN
+        PRINT "No tenant records available."
+        RETURN
+    END IF
+
+    query <- LOWERCASE(ask_text("Enter room code or tenant name keyword: "))
+    matches <- [rec IN records WHERE query IN LOWERCASE(rec["room_code"])
+                OR query IN LOWERCASE(rec["tenant_name"])]
+    print_records_table(matches)
+    log_activity("Searched tenants query " + query)
+END FUNCTION
+
+FUNCTION delete_tenant(records):
+    IF records IS EMPTY THEN
+        PRINT "No tenant records available."
+        RETURN
+    END IF
+
+    room_code <- ask_code("Enter room code to delete: ")
+    idx <- find_record_index(records, room_code)
+    IF idx == -1 THEN
+        PRINT "No tenant found under room code " + room_code
+        RETURN
+    END IF
+
+    target <- records[idx]
+    confirm <- ask_text("Delete " + target["tenant_name"] + "? Type YES to confirm ")
+    IF UPPERCASE(confirm) != "YES" THEN
+        PRINT "Deletion cancelled."
+        RETURN
+    END IF
+
+    removed <- REMOVE element AT idx FROM records
+    save_records(records)
+    log_activity("Deleted tenant " + removed["tenant_name"] + " from " + removed["room_code"])
+END FUNCTION
+
+FUNCTION view_summary_report(records):
+    IF records IS EMPTY THEN
+        PRINT "No tenant records available to summarize."
+        RETURN
+    END IF
+
+    total_rooms <- LENGTH(records)
+    paid_count <- COUNT records WHERE get_payment_status(r) == "Paid"
+    partial_count <- COUNT records WHERE get_payment_status(r) == "Partial"
+    unpaid_count <- COUNT records WHERE get_payment_status(r) == "Unpaid"
+    total_rent <- ROUND(SUM(r["monthly_rent"] FOR r IN records), 2)
+    total_unpaid <- ROUND(SUM(r["balance"] FOR r IN records), 2)
+    highest_rec <- record IN records WITH MAX(r["balance"])
+
+    PRINT total_rooms, paid_count, partial_count, unpaid_count, total_rent, total_unpaid, highest_rec
+    log_activity("Generated summary report.")
+END FUNCTION
+
+FUNCTION view_payment_history():
+    IF payments file does not exist OR is empty THEN
+        PRINT "No payment history recorded yet."
+        RETURN
+    END IF
+
+    raw_filter <- UPPERCASE(TRIM(INPUT("Filter by room code or press Enter/ALL: ")))
+    filter_code <- "ALL" IF raw_filter IS EMPTY ELSE raw_filter
+    rows <- READ ALL ROWS FROM payments.csv
+    IF filter_code != "ALL" THEN
+        rows <- [r IN rows WHERE UPPERCASE(TRIM(r["room_code"])) == filter_code]
+    END IF
+
+    IF rows IS EMPTY THEN
+        PRINT "No payment entries found."
+        RETURN
+    END IF
+
+    PRINT payment history table
+    log_activity("View payment history (filter: " + filter_code + ")")
+END FUNCTION
+
+FUNCTION main():
+    records <- load_records()
+    log_activity("Application started.")
+
+    WHILE TRUE:
+        print_menu()
+        choice <- TRIM(INPUT("Select an option (1-8): "))
+
+        SWITCH choice:
+            CASE "1":
+                view_all_records(records)
+            CASE "2":
+                add_tenant(records)
+            CASE "3":
+                record_payment(records)
+            CASE "4":
+                search_tenant(records)
+            CASE "5":
+                delete_tenant(records)
+            CASE "6":
+                view_summary_report(records)
+            CASE "7":
+                view_payment_history()
+            CASE "8":
+                save_records(records)
+                log_activity("Application exited cleanly.")
+                PRINT "Goodbye! All changes saved."
+                BREAK
+            DEFAULT:
+                PRINT "Invalid choice. Please enter a number from 1 to 8."
+        END SWITCH
+    END WHILE
+END FUNCTION</code></pre>
+
+            <p>
+                <strong>What I did:</strong>
+                I developed a Python-based application for managing
+                boarding house tenant and payment records. It allows
+                users to add tenants, manage room assignments, record
+                payments, search by room code, and remove tenant records.
+                The program also uses CSV files to store information.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned how functions, input validation, and file
+                handling work together in a practical application.
+                I also gained experience organizing code into separate
+                modules and developing a menu-driven program.
+            </p>
+        </article>
+
+        <!-- ELECTRONIC NOSE -->
+        <article class="card">
+            <h3>Electronic Nose (e-Nose) Sensor System</h3>
+
+            <p class="artifact-meta">
+                Source Activity |
+                Hardware Project |
+                Skills: sensors, gas detection, signal processing
+            </p>
+
+            <figure>
+                <img
+                    src="assets/images/circuit-e-nose.png"
+                    alt="Electronic nose sensor system used to detect and analyze odors through sensor technology."
+                >
+                <figcaption>
+                    An example of an electronic nose system that uses
+                    sensors to detect and analyze odors.
+                </figcaption>
+            </figure>
+
+            <p>
+                <strong>What I did:</strong>
+                I explored the concept of an electronic nose system,
+                which uses sensors to detect and analyze different odors.
+                The activity introduced how hardware components collect
+                information from the surrounding environment.
+            </p>
+
+            <p>
+                <strong>What I learned:</strong>
+                I learned how sensors gather environmental information
+                and how collected signals can be processed to help
+                identify different substances or odors.
+            </p>
+        </article>
+
     </section>
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-        </div>
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
+    <!-- NETWORKING AND SECURITY -->
+    <section id="networking-security" class="project-group">
+        <h2>Networking and Security</h2>
+
+        <p>
+            This section will feature selected activities and artifacts
+            related to computer networks, digital security, and the
+            responsible use of technology.
+        </p>
     </section>
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    <p>
+        © 2026 Coralyn Seda |
+        Camarines Sur Polytechnic Colleges,
+        Nabua, Camarines Sur.<br>
+        Built with HTML5 and Vanilla CSS
+    </p>
 </footer>
+
 </body>
 </html>
